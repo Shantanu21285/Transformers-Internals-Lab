@@ -1,0 +1,9 @@
+Byte pair encoding (BPE) is a subword tokenization algorithm commonly used in neural language models. In byte-level BPE, the initial vocabulary consists of all 256 possible byte values. This ensures that any sequence of characters can be represented without encountering unknown tokens.
+
+During training, the algorithm iteratively identifies the most frequently occurring adjacent pair of tokens and replaces all occurrences of that pair with a new token ID. For example, if the pair of bytes corresponding to the letters 't' and 'h' appears frequently, they are merged into a single token representing 'th'. If 'th' is frequently followed by 'e', a subsequent merge creates the token 'the'.
+
+By repeating this merge process for a specified number of steps, common character combinations, morphemes, and entire words are compressed into single tokens, while rare or misspelled words are represented as combinations of smaller subwords or individual bytes.
+
+Transformers process these token IDs by looking up dense vector representations in an embedding matrix. Because the attention mechanism computes pairwise interactions across tokens, compressing raw bytes into fewer informative tokens significantly reduces the computational overhead of self-attention.
+
+Tokenization plays a critical role in large language models like GPT, LLaMA, and BERT. Understanding how text is parsed into tokens helps explain why language models behave the way they do when dealing with spelling, arithmetic, code syntax, and multilingual text.
