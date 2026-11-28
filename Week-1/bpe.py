@@ -14,8 +14,9 @@ import argparse
 # For our small corpus, 20 merges demonstrates the core pattern compression.
 NUM_MERGES = 20
 VOCAB_SIZE = 256 + NUM_MERGES
-MODEL_FILE = "bpe_model.pkl"
-CORPUS_FILE = "corpus.txt"
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+MODEL_FILE = os.path.join(SCRIPT_DIR, "bpe_model.pkl")
+CORPUS_FILE = os.path.join(SCRIPT_DIR, "corpus.txt")
 
 
 # ==============================================================================
